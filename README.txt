@@ -1,12 +1,13 @@
-AutoInspektor PWA – instalacja na iPhonie
+AutoInspektor 2.0 — instalacja i aktualizacja
 
-WAŻNE: pliki muszą być opublikowane pod adresem HTTPS. Nie da się zainstalować PWA bezpośrednio z pliku ZIP ani z pliku index.html otwartego lokalnie.
+1. Rozpakuj ZIP.
+2. W repozytorium GitHub cezik385/autoinspektor otwórz Add file → Upload files.
+3. Wgraj wszystkie pliki z tego folderu (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png), zastępując starsze pliki.
+4. Commit changes. GitHub Pages zaktualizuje stronę.
+5. Otwórz https://cezik385.github.io/autoinspektor/ w Safari. Odśwież stronę; jeśli widzisz starą wersję, zamknij ją i otwórz ponownie po chwili.
 
-1. Rozpakuj paczkę.
-2. Opublikuj zawartość folderu na hostingu statycznym HTTPS (np. GitHub Pages lub Netlify).
-3. Na iPhonie otwórz opublikowany adres w Safari.
-4. Wybierz Udostępnij → Dodaj do ekranu początkowego → Dodaj.
-
-Dane zapisywane są w localStorage przeglądarki na urządzeniu. Regularnie używaj opcji Eksportuj kopię danych.
-Aplikacja ma offline cache po pierwszym poprawnym otwarciu online. Funkcje iOS mogą zależeć od wersji Safari.
-W tej wersji nie ma automatycznych powiadomień systemowych; widok Terminy pokazuje wpisane terminy.
+WAŻNE O DANYCH:
+AutoInspektor 2.0 zapisuje dane w localStorage przeglądarki. Przed aktualizacją zalecamy wyeksportować kopię JSON w obecnej wersji, jeśli ta funkcja jest dostępna. Po aktualizacji sprawdź, czy stare dane są widoczne. Jeśli nie, użyj Importuj kopię JSON w zakładce Więcej. Nowa wersja ma własny format danych, więc kopia z poprzedniej wersji może wymagać sprawdzenia kompatybilności.
+Przechowywanie zdjęć i dokumentów zajmuje miejsce w pamięci Safari. Dodawaj pliki do 2 MB; eksport JSON zawiera również pliki.
+Terminy są widoczne w aplikacji, ale nie generują automatycznych powiadomień iOS.
+PDF: wybierz Raport PDF / drukuj albo Raport zbiorczy PDF, a następnie w oknie drukowania wybierz Zapisz jako PDF.

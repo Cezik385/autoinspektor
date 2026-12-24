@@ -1,11 +1,12 @@
 {
-  "name": "AutoInspektor",
+  "name": "AutoInspektor 2.0",
   "short_name": "AutoInspektor",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "lang": "pl",
+  "description": "Prywatny dziennik inspekcji i serwisu samochodów",
   "icons": [
     {
       "src": "icon-192.png",
