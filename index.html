@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AutoInspektor">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>AutoInspektor</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f31;--panel2:#1b2a40;--line:#293a52;--blue:#3685f5;--text:#f2f6fc;--muted:#9aabc1;--green:#32c48d;--orange:#f4ae45;--red:#f16b72}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#101c30,var(--bg) 320px);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:90px}
+header{padding:calc(env(safe-area-inset-top) + 18px) 18px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#101827ee;backdrop-filter:blur(16px);z-index:5;border-bottom:1px solid #293a5266}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.5px}.brand span{color:#62a5ff}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:18px}.screen{display:none}.screen.active{display:block}
+h1{font-size:27px;margin:6px 0 16px;letter-spacing:-.6px}h2{font-size:18px;margin:0 0 12px}
+.card{background:linear-gradient(145deg,var(--panel),#111c2c);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 26px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:13px}.big{font-size:25px;font-weight:800;margin:6px 0}
+button,.btn{border:0;border-radius:13px;padding:13px 15px;background:var(--blue);color:white;font-weight:700;font-size:15px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#562b36;color:#ffdce0}button:disabled{opacity:.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+input,select,textarea{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:11px;padding:13px;color:var(--text);font:inherit;margin:6px 0 12px;min-height:46px}
+textarea{min-height:84px;resize:vertical}label{display:block;color:#c4d0df;font-size:13px;font-weight:650;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#1b2b41;border-radius:14px;padding:13px}.stat strong{display:block;font-size:21px;margin-top:5px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#101827f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(env(safe-area-inset-bottom) + 8px)}
+.nav button{background:transparent;color:var(--muted);padding:7px 8px;font-size:11px;flex:1}.nav button.active{color:#7eb5ff}.nav .ico{font-size:20px;display:block;margin-bottom:3px}
+.tag{display:inline-block;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;background:#263a54;color:#c9dcf4}.tag.ok{background:#123d35;color:#7ce0bb}.tag.warn{background:#49381e;color:#ffd28a}.tag.bad{background:#4b252d;color:#ff9da4}
+.vehicle-title{font-size:18px;font-weight:750}.empty{text-align:center;padding:35px 15px;color:var(--muted)}
+.checkrow{border-top:1px solid var(--line);padding:12px 0}.checkrow:first-of-type{border-top:0}.checkrow select{margin-bottom:4px}
+.photo{width:76px;height:76px;object-fit:cover;border-radius:10px;margin:5px 5px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}.notice{background:#172b46;border:1px solid #2d4d74;border-radius:13px;padding:12px;color:#c9def8;font-size:13px;line-height:1.45}
+@media(min-width:650px){main{padding:26px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">AUTO<span>INSPEKTOR</span></div><div class="sub">Twój prywatny dziennik serwisowy</div></div><div class="tag">LOKALNIE</div></header>
+<main>
+<section id="garage" class="screen active">
+<h1>Mój garaż</h1>
+<div class="grid">
+<div class="stat"><span class="muted small">Samochody</span><strong id="vehicleCount">0</strong></div>
+<div class="stat"><span class="muted small">Inspekcje</span><strong id="inspectionCount">0</strong></div>
+</div>
+<div class="row" style="margin-top:20px"><h2>Twoje pojazdy</h2><button onclick="openVehicleForm()">＋ Dodaj auto</button></div>
+<div id="vehicleList"></div>
+</section>
+<section id="history" class="screen">
+<h1>Historia inspekcji</h1><div id="historyList"></div>
+</section>
+<section id="reminders" class="screen">
+<h1>Przypomnienia</h1><div id="reminderList"></div>
+<div class="notice">Terminy zapisane w protokołach są widoczne tutaj. Ta wersja nie wysyła jeszcze automatycznych powiadomień systemowych.</div>
+</section>
+<section id="costs" class="screen">
+<h1>Koszty serwisu</h1><div class="card"><div class="muted small">Łączne zapisane wydatki</div><div class="big" id="totalCost">0,00 zł</div></div><div id="costList"></div>
+</section>
+<section id="settings" class="screen">
+<h1>Ustawienia i dane</h1>
+<div class="card"><h2>Kopia danych</h2><p class="muted small">Eksportuj plik JSON, aby zachować kopię garażu i historii. Przechowuj go w bezpiecznym miejscu.</p><button onclick="exportData()">Eksportuj kopię danych</button><label>Przywróć kopię danych</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)"></div>
+<div class="card"><h2>O prywatności</h2><p class="muted small">Dane są przechowywane w pamięci tej przeglądarki na tym urządzeniu. Nie są wysyłane do naszego serwera. Wyczyść dane Safari lub usuń dane witryny, a możesz utracić historię — rób regularne kopie.</p></div>
+<div class="card"><h2>Instalacja na iPhonie</h2><p class="muted small">Otwórz tę stronę w Safari, naciśnij Udostępnij, a następnie „Dodaj do ekranu początkowego”.</p></div>
+</section>
+<section id="vehicleForm" class="screen">
+<h1 id="vehicleFormTitle">Dodaj samochód</h1>
+<div class="card">
+<label>Marka *</label><input id="vBrand" placeholder="np. BMW">
+<label>Model *</label><input id="vModel" placeholder="np. Seria 5">
+<label>Numer rejestracyjny</label><input id="vReg" placeholder="np. WX 12345">
+<label>VIN</label><input id="vVin" placeholder="17 znaków">
+<label>Rok produkcji</label><input id="vYear" type="number" placeholder="2022">
+<label>Aktualny przebieg (km)</label><input id="vMileage" type="number" placeholder="120000">
+<label>Notatki</label><textarea id="vNotes" placeholder="Silnik, wersja, dodatkowe informacje"></textarea>
+<div class="actions"><button class="secondary" onclick="showScreen('garage')">Anuluj</button><button onclick="saveVehicle()">Zapisz samochód</button></div>
+</div>
+</section>
+<section id="vehicleDetail" class="screen">
+<div id="vehicleDetailContent"></div>
+</section>
+<section id="inspectionForm" class="screen">
+<h1>Nowa inspekcja</h1><div class="card">
+<div class="muted small" id="inspectionVehicleName"></div>
+<label>Data inspekcji</label><input id="iDate" type="date">
+<label>Przebieg (km) *</label><input id="iMileage" type="number">
+<label>Koszt (PLN)</label><input id="iCost" type="number" step="0.01" placeholder="0,00">
+<label>Podsumowanie / wykonane prace</label><textarea id="iSummary"></textarea>
+<hr><h2>Lista kontrolna</h2><div id="checklist"></div>
+<hr><h2>Następny serwis</h2>
+<label>Termin kolejnego serwisu</label><input id="iNextDate" type="date">
+<label>Przebieg kolejnego serwisu (km)</label><input id="iNextMileage" type="number">
+<label>Zdjęcia usterek / części</label><input id="iPhotos" type="file" accept="image/*" multiple>
+<div id="photoPreview"></div>
+<div class="actions"><button class="secondary" onclick="showScreen('vehicleDetail')">Anuluj</button><button onclick="saveInspection()">Zapisz inspekcję</button></div>
+</div></section>
+<section id="inspectionDetail" class="screen"><div id="inspectionDetailContent"></div></section>
+</main>
+<nav class="nav">
+<button class="active" data-screen="garage" onclick="showScreen('garage')"><span class="ico">🚘</span>Garaż</button>
+<button data-screen="history" onclick="showScreen('history')"><span class="ico">📋</span>Historia</button>
+<button data-screen="reminders" onclick="showScreen('reminders')"><span class="ico">🗓️</span>Terminy</button>
+<button data-screen="costs" onclick="showScreen('costs')"><span class="ico">💳</span>Koszty</button>
+<button data-screen="settings" onclick="showScreen('settings')"><span class="ico">⚙️</span>Więcej</button>
+</nav>
+<script>
+const KEY='autoinspektor-v1';
+const categories=['Silnik','Układ hamulcowy','Opony i koła','Zawieszenie','Układ kierowniczy','Oświetlenie','Akumulator','Płyny eksploatacyjne','Układ wydechowy','Elektronika i diagnostyka'];
+let data=load(), currentVehicle=null, editingVehicle=null, pendingPhotos=[];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{vehicles:[]}}catch(e){return {vehicles:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(n){return (Number(n)||0).toLocaleString('pl-PL',{style:'currency',currency:'PLN'})}
+function datePL(s){return s?new Date(s+'T12:00:00').toLocaleDateString('pl-PL'):'—'}
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));render()}
+function render(){
+document.getElementById('vehicleCount').textContent=data.vehicles.length;
+document.getElementById('inspectionCount').textContent=data.vehicles.reduce((a,v)=>a+v.inspections.length,0);
+document.getElementById('vehicleList').innerHTML=data.vehicles.length?data.vehicles.map(v=>`<div class="card"><div class="row"><div><div class="vehicle-title">${esc(v.brand)} ${esc(v.model)}</div><div class="muted small">${esc(v.reg||'Brak rejestracji')} · ${Number(v.mileage||0).toLocaleString('pl-PL')} km</div></div><span class="tag">${v.inspections.length} wpisów</span></div><div class="actions"><button onclick="openVehicle('${v.id}')">Otwórz pojazd</button><button class="secondary" onclick="startInspection('${v.id}')">＋ Inspekcja</button></div></div>`).join(''):'<div class="card empty">🚗<p>Twój garaż jest pusty.</p><p>Dodaj pierwszy samochód.</p></div>';
+let all=data.vehicles.flatMap(v=>v.inspections.map(i=>({...i,vehicleName:v.brand+' '+v.model,vehicleId:v.id}))).sort((a,b)=>b.date.localeCompare(a.date));
+document.getElementById('historyList').innerHTML=all.length?all.map(i=>`<div class="card" onclick="openInspection('${i.vehicleId}','${i.id}')"><div class="row"><b>${esc(i.vehicleName)}</b><span class="tag">${datePL(i.date)}</span></div><div class="muted small">${Number(i.mileage).toLocaleString('pl-PL')} km · ${money(i.cost)}</div><p class="small">${esc(i.summary||'Inspekcja serwisowa')}</p><button class="secondary">Zobacz protokół</button></div>`).join(''):'<div class="card empty">Brak zapisanych inspekcji.</div>';
+let reminders=data.vehicles.flatMap(v=>v.inspections.filter(i=>i.nextDate||i.nextMileage).map(i=>({...i,vehicleName:v.brand+' '+v.model})));
+document.getElementById('reminderList').innerHTML=reminders.length?reminders.map(i=>`<div class="card"><b>${esc(i.vehicleName)}</b><p class="small muted">Po inspekcji z ${datePL(i.date)}</p>${i.nextDate?`<div>📅 Termin: ${datePL(i.nextDate)}</div>`:''}${i.nextMileage?`<div>🛣️ Przebieg: ${Number(i.nextMileage).toLocaleString('pl-PL')} km</div>`:''}</div>`).join(''):'<div class="card empty">Nie zapisano jeszcze terminów serwisowych.</div>';
+let total=all.reduce((a,i)=>a+Number(i.cost||0),0);document.getElementById('totalCost').textContent=money(total);
+document.getElementById('costList').innerHTML=data.vehicles.map(v=>`<div class="card row"><span>${esc(v.brand)} ${esc(v.model)}</span><b>${money(v.inspections.reduce((a,i)=>a+Number(i.cost||0),0))}</b></div>`).join('');
+}
+function openVehicleForm(){editingVehicle=null;['vBrand','vModel','vReg','vVin','vYear','vMileage','vNotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('vehicleFormTitle').textContent='Dodaj samochód';showScreen('vehicleForm')}
+function saveVehicle(){let brand=vBrand.value.trim(),model=vModel.value.trim();if(!brand||!model){alert('Wpisz markę i model samochodu.');return}data.vehicles.push({id:crypto.randomUUID(),brand,model,reg:vReg.value.trim(),vin:vVin.value.trim(),year:Number(vYear.value)||'',mileage:Number(vMileage.value)||0,notes:vNotes.value,inspections:[]});persist();showScreen('garage')}
+function openVehicle(id){currentVehicle=data.vehicles.find(v=>v.id===id);if(!currentVehicle)return;let v=currentVehicle;vehicleDetailContent.innerHTML=`<h1>${esc(v.brand)} ${esc(v.model)}</h1><div class="card"><div class="grid"><div class="stat"><span class="muted small">Przebieg</span><strong>${Number(v.mileage).toLocaleString('pl-PL')} km</strong></div><div class="stat"><span class="muted small">Inspekcje</span><strong>${v.inspections.length}</strong></div></div><p class="small muted">Rejestracja: ${esc(v.reg||'—')}<br>VIN: ${esc(v.vin||'—')}<br>Rok: ${esc(v.year||'—')}</p>${v.notes?`<p>${esc(v.notes)}</p>`:''}<div class="actions"><button onclick="startInspection('${v.id}')">＋ Nowa inspekcja</button><button class="danger" onclick="deleteVehicle('${v.id}')">Usuń auto</button></div></div><h2>Historia pojazdu</h2>${v.inspections.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(i=>`<div class="card" onclick="openInspection('${v.id}','${i.id}')"><b>${datePL(i.date)}</b><div class="muted small">${Number(i.mileage).toLocaleString('pl-PL')} km · ${money(i.cost)}</div><p class="small">${esc(i.summary||'Inspekcja')}</p></div>`).join('')||'<div class="card empty">Brak historii.</div>'}`;showScreen('vehicleDetail')}
+function deleteVehicle(id){if(confirm('Usunąć samochód wraz z całą historią?')){data.vehicles=data.vehicles.filter(v=>v.id!==id);persist();showScreen('garage')}}
+function startInspection(id){currentVehicle=data.vehicles.find(v=>v.id===id);if(!currentVehicle)return;iDate.value=new Date().toISOString().slice(0,10);iMileage.value=currentVehicle.mileage||0;iCost.value='';iSummary.value='';iNextDate.value='';iNextMileage.value='';pendingPhotos=[];iPhotos.value='';photoPreview.innerHTML='';inspectionVehicleName.textContent=currentVehicle.brand+' '+currentVehicle.model;checklist.innerHTML=categories.map((c,n)=>`<div class="checkrow"><b>${esc(c)}</b><select id="status${n}"><option>Nie sprawdzono</option><option>Sprawny</option><option>Do obserwacji</option><option>Usterka</option></select><input id="note${n}" placeholder="Uwagi (opcjonalnie)"></div>`).join('');showScreen('inspectionForm')}
+iPhotos?.addEventListener('change',async e=>{pendingPhotos=[];for(const f of [...e.target.files].slice(0,8)){if(f.size>1500000){alert('Pojedyncze zdjęcie musi mieć mniej niż 1,5 MB.');continue}const url=await new Promise(res=>{let r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});pendingPhotos.push(url)}photoPreview.innerHTML=pendingPhotos.map(p=>`<img class="photo" src="${p}">`).join('')});
+function saveInspection(){let mileage=Number(iMileage.value);if(!iDate.value||!mileage){alert('Uzupełnij datę i przebieg.');return}let items=categories.map((name,n)=>({name,status:document.getElementById('status'+n).value,note:document.getElementById('note'+n).value}));currentVehicle.inspections.push({id:crypto.randomUUID(),date:iDate.value,mileage,cost:Number(iCost.value)||0,summary:iSummary.value,items,nextDate:iNextDate.value,nextMileage:Number(iNextMileage.value)||0,photos:pendingPhotos});currentVehicle.mileage=Math.max(Number(currentVehicle.mileage)||0,mileage);persist();openVehicle(currentVehicle.id)}
+function openInspection(vid,iid){let v=data.vehicles.find(x=>x.id===vid),i=v?.inspections.find(x=>x.id===iid);if(!i)return;let statusClass=s=>s==='Sprawny'?'ok':s==='Usterka'?'bad':s==='Do obserwacji'?'warn':'';inspectionDetailContent.innerHTML=`<h1>Protokół inspekcji</h1><div class="card"><h2>${esc(v.brand)} ${esc(v.model)}</h2><p class="muted small">${datePL(i.date)} · ${Number(i.mileage).toLocaleString('pl-PL')} km</p><div class="big">${money(i.cost)}</div><p>${esc(i.summary)}</p></div><div class="card"><h2>Lista kontrolna</h2>${i.items.map(x=>`<div class="checkrow row"><div><b>${esc(x.name)}</b>${x.note?`<div class="muted small">${esc(x.note)}</div>`:''}</div><span class="tag ${statusClass(x.status)}">${esc(x.status)}</span></div>`).join('')}</div>${i.photos?.length?`<div class="card"><h2>Zdjęcia</h2>${i.photos.map(p=>`<img class="photo" src="${p}">`).join('')}</div>`:''}<div class="card"><h2>Następny serwis</h2><p>${i.nextDate?'Data: '+datePL(i.nextDate):'Brak terminu daty'}</p><p>${i.nextMileage?'Przebieg: '+Number(i.nextMileage).toLocaleString('pl-PL')+' km':'Brak terminu przebiegu'}</p><button onclick="printReport('${vid}','${iid}')">Drukuj / Zapisz PDF</button> <button class="danger" onclick="deleteInspection('${vid}','${iid}')">Usuń protokół</button></div>`;showScreen('inspectionDetail')}
+function deleteInspection(vid,iid){if(confirm('Usunąć ten protokół?')){let v=data.vehicles.find(x=>x.id===vid);v.inspections=v.inspections.filter(x=>x.id!==iid);persist();openVehicle(vid)}}
+function printReport(vid,iid){let v=data.vehicles.find(x=>x.id===vid),i=v.inspections.find(x=>x.id===iid);let w=window.open('','_blank');if(!w){alert('Zezwól Safari na otwieranie okien, aby zapisać PDF.');return}w.document.write(`<html><head><title>Protokół AutoInspektor</title><style>body{font:14px Arial;padding:28px;color:#172033}h1{color:#183d6b}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.muted{color:#667}</style></head><body><h1>AutoInspektor – protokół inspekcji</h1><h2>${esc(v.brand)} ${esc(v.model)}</h2><p>Rejestracja: ${esc(v.reg||'—')} | VIN: ${esc(v.vin||'—')}</p><p>Data: ${datePL(i.date)} | Przebieg: ${i.mileage} km | Koszt: ${money(i.cost)}</p><p>${esc(i.summary)}</p><table><tr><th>Element</th><th>Status</th><th>Uwagi</th></tr>${i.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.status)}</td><td>${esc(x.note)}</td></tr>`).join('')}</table><p>Następny serwis: ${datePL(i.nextDate)} · ${i.nextMileage||'—'} km</p></body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),400)}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='autoinspektor-kopia-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.vehicles))throw Error();if(confirm('Zastąpić bieżące dane kopią?')){data=d;persist();alert('Przywrócono kopię danych.')}}catch(err){alert('Nieprawidłowy plik kopii.')}};r.readAsText(f)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
