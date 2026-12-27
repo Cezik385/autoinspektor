@@ -1,13 +1,30 @@
-AutoInspektor 2.0 — instalacja i aktualizacja
+AutoInspektor Professional — pakiet aktualizacyjny
 
-1. Rozpakuj ZIP.
-2. W repozytorium GitHub cezik385/autoinspektor otwórz Add file → Upload files.
-3. Wgraj wszystkie pliki z tego folderu (index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png), zastępując starsze pliki.
-4. Commit changes. GitHub Pages zaktualizuje stronę.
-5. Otwórz https://cezik385.github.io/autoinspektor/ w Safari. Odśwież stronę; jeśli widzisz starą wersję, zamknij ją i otwórz ponownie po chwili.
+ZAKRES
+- Zachowano dotychczasowe ekrany i funkcje wersji 2.0.
+- Dodano zakładkę „Badanie”: tylko termin następnego badania technicznego, zmiana i usunięcie terminu.
+- Dodano zakładkę „Polisy”: OC, AC, NNW, Assistance i ochrona prawna; ubezpieczyciel, numer polisy, okres ochrony, koszt, uwagi i opcjonalny dokument PDF/zdjęcie.
+- Nowe dane są zapisywane razem z dotychczasowymi w localStorage pod kluczem autoinspektor_v2_data.
+- Dotychczasowe pola cars, reminders, repairs, inspections i documents pozostają zachowane. Dodano inspectionDates i policies.
+- Nie dodano automatycznych powiadomień systemowych.
 
-WAŻNE O DANYCH:
-AutoInspektor 2.0 zapisuje dane w localStorage przeglądarki. Przed aktualizacją zalecamy wyeksportować kopię JSON w obecnej wersji, jeśli ta funkcja jest dostępna. Po aktualizacji sprawdź, czy stare dane są widoczne. Jeśli nie, użyj Importuj kopię JSON w zakładce Więcej. Nowa wersja ma własny format danych, więc kopia z poprzedniej wersji może wymagać sprawdzenia kompatybilności.
-Przechowywanie zdjęć i dokumentów zajmuje miejsce w pamięci Safari. Dodawaj pliki do 2 MB; eksport JSON zawiera również pliki.
-Terminy są widoczne w aplikacji, ale nie generują automatycznych powiadomień iOS.
-PDF: wybierz Raport PDF / drukuj albo Raport zbiorczy PDF, a następnie w oknie drukowania wybierz Zapisz jako PDF.
+WAŻNE — PRZED AKTUALIZACJĄ
+1. Otwórz aktualną aplikację na urządzeniu, na którym są Twoje dane.
+2. Wejdź w Więcej → Eksportuj kopię JSON.
+3. Zachowaj pobrany plik JSON poza Safari/iPhonem.
+4. Nie czyść danych Safari i nie odinstalowuj PWA przed sprawdzeniem kopii.
+
+WDROŻENIE NA GITHUB PAGES
+1. Rozpakuj ten ZIP na komputerze.
+2. Otwórz repozytorium cezik385/autoinspektor.
+3. Wgraj pliki z paczki: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+4. Zatwierdź zmiany (Commit changes).
+5. Po opublikowaniu otwórz aplikację i sprawdź, czy stare auta, przypomnienia, naprawy, inspekcje i dokumenty nadal są widoczne.
+6. Sprawdź zakładki Badanie i Polisy, dodając testowy wpis.
+7. Dopiero po potwierdzeniu działania usuń testowe wpisy.
+
+ODTWARZANIE DANYCH
+Nowa wersja zachowuje ten sam klucz localStorage i rozszerza strukturę bez usuwania starych pól. Jeśli dane nie są widoczne, nie dodawaj nowych wpisów i nie importuj przypadkowej kopii. Najpierw użyj wcześniej wyeksportowanego JSON w zakładce Więcej → Importuj kopię JSON.
+
+OGRANICZENIA
+Dane są lokalne dla przeglądarki/urządzenia. Eksportuj regularnie kopię JSON. Dokumenty polis są ograniczone do 2 MB na plik. Terminy są pokazywane w aplikacji, ale ta wersja nie wysyła automatycznych powiadomień iOS/Android.
