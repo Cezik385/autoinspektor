@@ -1,12 +1,12 @@
 {
-  "name": "AutoInspektor Professional",
+  "name": "AutoInspektor",
   "short_name": "AutoInspektor",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
   "theme_color": "#101827",
-  "description": "Prywatna aplikacja do obsługi serwisu, terminów badań technicznych i ubezpieczeń pojazdów",
+  "description": "Aplikacja do obsługi serwisu, terminów badań technicznych i ubezpieczeń pojazdów",
   "icons": [
     {
       "src": "icon-192.png",

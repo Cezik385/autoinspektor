@@ -1,30 +1,27 @@
-AutoInspektor Professional — pakiet aktualizacyjny
+AUTOINSPEKTOR — AKTUALIZACJA
 
 ZAKRES
-- Zachowano dotychczasowe ekrany i funkcje wersji 2.0.
-- Dodano zakładkę „Badanie”: tylko termin następnego badania technicznego, zmiana i usunięcie terminu.
-- Dodano zakładkę „Polisy”: OC, AC, NNW, Assistance i ochrona prawna; ubezpieczyciel, numer polisy, okres ochrony, koszt, uwagi i opcjonalny dokument PDF/zdjęcie.
-- Nowe dane są zapisywane razem z dotychczasowymi w localStorage pod kluczem autoinspektor_v2_data.
-- Dotychczasowe pola cars, reminders, repairs, inspections i documents pozostają zachowane. Dodano inspectionDates i policies.
-- Nie dodano automatycznych powiadomień systemowych.
+- Zachowano dotychczasowe moduły A (Pulpit) i B (serwis) oraz ich dotychczasowe dane i funkcje.
+- Dodano moduł „Badanie”: wyłącznie termin następnego badania technicznego, możliwość zmiany i usunięcia terminu.
+- Dodano moduł „Polisy”: OC, AC, NNW, Assistance i ochrona prawna. Każdy rodzaj ochrony można zapisać osobno wraz z ubezpieczycielem, numerem polisy, okresem ochrony, kosztem, uwagami i opcjonalnym dokumentem.
+- Na pulpicie pokazane są najbliższe terminy badań i końca ochrony ubezpieczeniowej.
+- Nazwa aplikacji: AutoInspektor.
 
-WAŻNE — PRZED AKTUALIZACJĄ
-1. Otwórz aktualną aplikację na urządzeniu, na którym są Twoje dane.
-2. Wejdź w Więcej → Eksportuj kopię JSON.
-3. Zachowaj pobrany plik JSON poza Safari/iPhonem.
-4. Nie czyść danych Safari i nie odinstalowuj PWA przed sprawdzeniem kopii.
+DANE
+- Aplikacja używa dotychczasowego klucza localStorage: autoinspektor_v2_data.
+- Nowe pola inspectionDates i policies są dodawane bez usuwania istniejących pól.
+- Ponieważ użytkownik potwierdził, że nie ma jeszcze danych do zachowania, można wdrożyć aktualizację bez eksportu kopii.
+- Dane pozostają lokalne w przeglądarce/urządzeniu; nie są synchronizowane między urządzeniami.
 
-WDROŻENIE NA GITHUB PAGES
-1. Rozpakuj ten ZIP na komputerze.
-2. Otwórz repozytorium cezik385/autoinspektor.
-3. Wgraj pliki z paczki: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+WDROŻENIE
+1. Rozpakuj ZIP na komputerze.
+2. Otwórz repozytorium GitHub AutoInspektor.
+3. Wgraj i zastąp pliki: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
 4. Zatwierdź zmiany (Commit changes).
-5. Po opublikowaniu otwórz aplikację i sprawdź, czy stare auta, przypomnienia, naprawy, inspekcje i dokumenty nadal są widoczne.
-6. Sprawdź zakładki Badanie i Polisy, dodając testowy wpis.
-7. Dopiero po potwierdzeniu działania usuń testowe wpisy.
+5. Jeśli GitHub Pages jest wyłączone po ustawieniu repozytorium jako prywatnego, sama zmiana plików nie przywróci strony. Potrzebny będzie hosting dla publicznej aplikacji albo plan GitHub obsługujący Pages z prywatnego repozytorium.
+6. Po publikacji otwórz stronę aplikacji w Safari i odśwież ją. Jeśli stara wersja jest buforowana, zamknij aplikację i otwórz stronę ponownie.
 
-ODTWARZANIE DANYCH
-Nowa wersja zachowuje ten sam klucz localStorage i rozszerza strukturę bez usuwania starych pól. Jeśli dane nie są widoczne, nie dodawaj nowych wpisów i nie importuj przypadkowej kopii. Najpierw użyj wcześniej wyeksportowanego JSON w zakładce Więcej → Importuj kopię JSON.
-
-OGRANICZENIA
-Dane są lokalne dla przeglądarki/urządzenia. Eksportuj regularnie kopię JSON. Dokumenty polis są ograniczone do 2 MB na plik. Terminy są pokazywane w aplikacji, ale ta wersja nie wysyła automatycznych powiadomień iOS/Android.
+UWAGI
+- Terminy są prezentowane w aplikacji, ale ta wersja nie wysyła automatycznych powiadomień systemowych iOS/Android.
+- Dokument polisy: maksymalnie 2 MB na plik.
+- Przed użyciem na innym urządzeniu trzeba przenieść dane przez eksport/import JSON.
